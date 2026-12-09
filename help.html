@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>Dashboard Manual | InfoMatrix 3D</title>
-  <meta name="description" content="Complete InfoMatrix 3D Dashboard Manual covering Focus Mode, Visualizer Mode, stock and crypto tickers, sports trackers, commute routes, weather, GIFs, custom apps, and system controls.">
+  <meta name="description" content="Complete InfoMatrix 3D Dashboard Manual covering Focus Mode, Visualizer Mode, stock and crypto tickers, sports trackers, commute routes, live flight radar, weather, GIFs, MQTT, custom apps, and system controls.">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#f8fafc">
 
-  <link rel="canonical" href="https://www.infomatrix3d.com/help.html">
+  <link rel="canonical" href="https://www.infomatrix3d.com/help">
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 
@@ -328,8 +328,8 @@
       </a>
       <nav class="top-nav" aria-label="Primary navigation">
         <a href="https://www.infomatrix3d.com/">Home</a>
-        <a href="https://www.infomatrix3d.com/setup.html">Setup Guide</a>
-        <a href="https://www.infomatrix3d.com/help.html" class="active">Dashboard Manual</a>
+        <a href="https://www.infomatrix3d.com/setup">Setup Guide</a>
+        <a href="https://www.infomatrix3d.com/help" class="active">Dashboard Manual</a>
         <a href="https://update.infomatrix3d.com/" target="_blank" rel="noopener noreferrer">Firmware Update</a>
       </nav>
     </div>
@@ -338,7 +338,7 @@
   <header>
     <p class="eyebrow">Documentation</p>
     <h1>Dashboard Manual</h1>
-    <p class="tagline">Configure tickers, sports scores, commute routes, weather, custom messages, GIF animations, custom apps, and display controls from your browser.</p>
+    <p class="tagline">Configure tickers, sports scores, commute routes, live flight radar, weather, custom messages, GIF animations, MQTT, custom apps, and display controls from your browser.</p>
     <div class="access-banner">
       <i class="fas fa-globe" aria-hidden="true"></i>
       <span>Open the dashboard from any browser on your network using the display's IP address (e.g., <code>http://192.168.0.15</code>).</span>
@@ -353,15 +353,16 @@
         <a href="#visualizer-mode">2. Visualizer Mode</a>
         <a href="#market-ticker">3. Market Ticker</a>
         <a href="#sports-tracker">4. Sports Tracker</a>
-        <a href="#commute">5. Commute</a>
+        <a href="#transport">5. Transport &amp; Flight Radar</a>
         <a href="#weather">6. City Weather</a>
-        <a href="#messages">7. Messages &amp; RSS</a>
-        <a href="#pomodoro">8. Focus Timer</a>
+        <a href="#messages">7. Banner &amp; RSS</a>
+        <a href="#pomodoro">8. Timer (Pomodoro and Scoreboard)</a>
         <a href="#brightness">9. Brightness &amp; Schedule</a>
         <a href="#durations">10. Cycle Durations</a>
         <a href="#gif-upload">11. Upload GIF</a>
-        <a href="#custom-app">12. Custom App</a>
-        <a href="#system-controls">13. System Controls</a>
+        <a href="#mqtt">12. MQTT</a>
+        <a href="#custom-app">13. Custom App</a>
+        <a href="#system-controls">14. System Controls</a>
       </div>
     </nav>
 
@@ -443,19 +444,29 @@
       </ul>
     </section>
 
-    <!-- 5. COMMUTE CONFIGURATION -->
-    <section id="commute" class="doc-card" aria-labelledby="s5-title">
+    <!-- 5. TRANSPORT & FLIGHT RADAR -->
+    <section id="transport" class="doc-card" aria-labelledby="s5-title">
       <div class="doc-header">
-        <span class="doc-icon"><i class="fas fa-car" aria-hidden="true"></i></span>
-        <h2 id="s5-title">5. Commute Configuration</h2>
+        <span class="doc-icon"><i class="fas fa-route" aria-hidden="true"></i></span>
+        <h2 id="s5-title">5. Transport &amp; Flight Radar</h2>
       </div>
-      <p class="doc-lead">Calculates travel time via the <strong>Google Routes API</strong> (<a href="googleapi.html" target="_blank" rel="noopener noreferrer">How to get a Google API key for free</a>).</p>
+      <p class="doc-lead">Located under the <strong>Transport</strong> tab to configure daily commute estimates and live local aircraft tracking.</p>
       <ul class="doc-list">
-        <li><strong>Google Routes API Key:</strong> Required for commute calculations.</li>
-        <li><strong>Origin / Destination:</strong> Enter street addresses or latitude/longitude coordinates.</li>
-        <li><strong>Transport Mode:</strong> Select <code>Car</code>, <code>Bus</code>, <code>Rail</code>, or <code>Train</code>.</li>
-        <li><strong>Active Window:</strong> Sets the hours (<code>0–23</code>) when commute info displays (e.g., <code>7 to 9</code> for a morning commute).</li>
-        <li><strong>Station Address:</strong> Shown when <code>Train</code> is selected; enter your station for Park &amp; Ride estimates.</li>
+        <li><strong>Commute (Google Routes API):</strong> Calculates travel times using a free <a href="googleapi.html" target="_blank" rel="noopener noreferrer">Google Routes API key</a>:
+          <ul>
+            <li><strong>Origin / Destination:</strong> Enter street addresses or latitude/longitude coordinates.</li>
+            <li><strong>Transport Mode:</strong> Select <code>Private Vehicle</code>, <code>Bus</code>, <code>Rail (Subway, LRT)</code>, or <code>Train (Park &amp; Ride)</code>.</li>
+            <li><strong>Active Window:</strong> Sets the hours (<code>0–23</code>) when commute info displays (e.g., <code>7 to 9</code> for a morning commute).</li>
+            <li><strong>Station Address:</strong> Shown when <code>Train</code> is selected; enter your station for Park &amp; Ride estimates.</li>
+          </ul>
+        </li>
+        <li><strong>Flight Radar:</strong> Tracks live aircraft overhead within your configured area:
+          <ul>
+            <li><strong>Home Latitude &amp; Longitude:</strong> Your center coordinates for radar tracking (find yours at <a href="https://findmycoordinates.com/find-coordinates" target="_blank" rel="noopener noreferrer">findmycoordinates.com</a>).</li>
+            <li><strong>Radar Radius (km):</strong> Sets the search radius around your coordinates (<code>5–400 km</code>, default <code>40</code>).</li>
+            <li><strong>Watchlist:</strong> Optional comma-separated aircraft tail numbers or flight callsigns (e.g., <code>C-FIVQ, ACA123, N628TS</code>) to prioritize or highlight specific flights.</li>
+          </ul>
+        </li>
       </ul>
     </section>
 
@@ -472,29 +483,31 @@
       </ul>
     </section>
 
-    <!-- 7. MESSAGE CONFIGURATION -->
+   
+<!-- 7. BANNER & RSS -->
     <section id="messages" class="doc-card" aria-labelledby="s7-title">
       <div class="doc-header">
         <span class="doc-icon"><i class="fas fa-comment-dots" aria-hidden="true"></i></span>
-        <h2 id="s7-title">7. Message Configuration</h2>
+        <h2 id="s7-title">7. Banner &amp; RSS</h2>
       </div>
-      <p class="doc-lead">Configure up to 3 custom rows of text or live feeds.</p>
+      <p class="doc-lead">Located under the <strong>Custom</strong> tab (<strong>Banner</strong> card) to configure up to 3 scrolling rows of custom text or live RSS feeds.</p>
       <ul class="doc-list">
-        <li><strong>Mode:</strong> Choose <code>Text</code> (static message) or <code>RSS</code> (scrolling feed).</li>
-        <li><strong>Value:</strong> Enter custom text or a full RSS feed URL (e.g., <code>https://feeds.bbci.co.uk/news/rss.xml</code>).</li>
+        <li><strong>Mode:</strong> Choose <code>Text</code> (custom message) or <code>RSS</code> (scrolling feed).</li>
+        <li><strong>Message / URL:</strong> Enter your text or a full RSS feed URL (e.g., <code>https://feeds.bbci.co.uk/news/rss.xml</code>).</li>
         <li><strong>Color:</strong> Pick the text color for that row using the color picker.</li>
       </ul>
     </section>
 
-    <!-- 8. FOCUS TIMER -->
+<!-- 8. TIMER (POMODORO AND SCOREBOARD) -->
     <section id="pomodoro" class="doc-card" aria-labelledby="s8-title">
       <div class="doc-header">
         <span class="doc-icon"><i class="fas fa-stopwatch" aria-hidden="true"></i></span>
-        <h2 id="s8-title">8. Focus Timer (Pomodoro)</h2>
+        <h2 id="s8-title">8. Timer (Pomodoro and Scoreboard)</h2>
       </div>
+      <p class="doc-lead">Located in the <strong>Multi-Timer</strong> card under <strong>General</strong>, and toggled via the top-right <strong>Timer</strong> button or by holding the physical device button for <strong>4 seconds</strong>.</p>
       <ul class="doc-list">
-        <li><strong>Work (min):</strong> Focus session length in minutes (default: <code>25</code>).</li>
-        <li><strong>Break (min):</strong> Rest session length in minutes (default: <code>5</code>).</li>
+        <li><strong>Pomodoro (Work / Break):</strong> Configure <code>Work (min)</code> (default: <code>25</code>) and <code>Break (min)</code> (default: <code>5</code>), then use <strong>Start / Pause</strong> or <strong>Time Reset</strong>.</li>
+        <li><strong>Scoreboard + Time / Match Timer:</strong> Set <code>Team A Name</code> and <code>Team B Name</code> (up to 8 characters), adjust scores with <code>-1</code> and <code>+1</code> buttons, choose <code>Live Clock</code> or <code>Match Timer</code> (with optional <code>Match Mins</code>, where <code>0</code> counts up), and use <strong>Apply / Start</strong>, <strong>Pause / Resume</strong>, or <strong>Time Reset</strong>.</li>
       </ul>
     </section>
 
@@ -520,7 +533,7 @@
       </div>
       <p class="doc-lead">Controls how many seconds each module stays on screen per rotation.</p>
       <ul class="doc-list">
-        <li><em>Example:</em> <code>60</code> for Stocks, <code>10</code> for Weather, <code>30</code> for NBA scores.</li>
+        <li><em>Example:</em> <code>60</code> for Stocks, <code>30</code> for Flights, <code>10</code> for Weather, <code>30</code> for NBA scores.</li>
       </ul>
     </section>
 
@@ -543,11 +556,28 @@
       </ul>
     </section>
 
-    <!-- 12. CUSTOM APP -->
-    <section id="custom-app" class="doc-card" aria-labelledby="s12-title">
+    <!-- 12. MQTT -->
+    <section id="mqtt" class="doc-card" aria-labelledby="s12-title">
+      <div class="doc-header">
+        <span class="doc-icon"><i class="fas fa-network-wired" aria-hidden="true"></i></span>
+        <h2 id="s12-title">12. MQTT</h2>
+      </div>
+      <p class="doc-lead">Located under the <strong>Custom</strong> tab to receive text or images from an MQTT broker and display them on screen.</p>
+      <ul class="doc-list">
+        <li><strong>Enable MQTT Listener:</strong> Turns MQTT subscription on or off after saving settings.</li>
+        <li><strong>Broker &amp; Port:</strong> Enter your MQTT broker IP address or hostname (e.g., <code>192.168.1.50</code> or <code>broker.example.com</code>) and port (typically <code>1883</code>).</li>
+        <li><strong>Username &amp; Password:</strong> Optional broker credentials if authentication is enabled.</li>
+        <li><strong>Topic:</strong> The topic InfoMatrix subscribes to for incoming messages (e.g., <code>infomatrix/text</code>).</li>
+        <li><strong>Client ID:</strong> Optional identifier for the broker connection; leave blank to auto-generate one, and avoid reusing the same ID across multiple devices.</li>
+        <li><strong>MQTT Tester:</strong> Use the <a href="https://www.infomatrix3d.com/mqtt.html" target="_blank" rel="noopener noreferrer">MQTT Tester</a> linked inside the card to verify broker connectivity and publish test messages.</li>
+      </ul>
+    </section>
+
+    <!-- 13. CUSTOM APP -->
+    <section id="custom-app" class="doc-card" aria-labelledby="s13-title">
       <div class="doc-header">
         <span class="doc-icon"><i class="fas fa-code" aria-hidden="true"></i></span>
-        <h2 id="s12-title">12. Custom App</h2>
+        <h2 id="s13-title">13. Custom App</h2>
       </div>
       <p class="doc-lead">Run your own hosted app using any compatible <code>WebP</code> image (recommended for advanced users).</p>
       <ul class="doc-list">
@@ -555,15 +585,19 @@
       </ul>
     </section>
 
-    <!-- 13. SYSTEM CONTROLS -->
-    <section id="system-controls" class="doc-card" aria-labelledby="s13-title">
+    <!-- 14. SYSTEM CONTROLS -->
+    <section id="system-controls" class="doc-card" aria-labelledby="s14-title">
       <div class="doc-header">
         <span class="doc-icon"><i class="fas fa-tools" aria-hidden="true"></i></span>
-        <h2 id="s13-title">13. System Controls</h2>
+        <h2 id="s14-title">14. System Controls</h2>
       </div>
+      <p class="doc-lead">Manage device settings, restarts, and configuration backups from the bottom save bar, top header, and <strong>Backup &amp; Restore Config</strong> card under <strong>General</strong>.</p>
       <ul class="doc-list">
-        <li><strong>Save Configuration:</strong> Writes settings to the device microcontroller; most changes apply immediately.</li>
-        <li><strong>Reboot Device:</strong> Performs a hardware restart (required after changing Logo or Sports settings).</li>
+        <li><strong>Save Settings:</strong> Located in the floating bar at the bottom of the screen; saves your current dashboard configuration to the device.</li>
+        <li><strong>Reboot:</strong> Located in the top-right header; restarts the device (required after changing Logo or Sports settings).</li>
+        <li><strong>Export Config:</strong> Downloads your current device configuration as a <code>config.json</code> backup file.</li>
+        <li><strong>Import Config:</strong> Restores settings from a previously saved <code>.json</code> configuration file, overwriting current settings and rebooting the device.</li>
+        <li><strong>Factory Reset:</strong> Erases all saved settings and restores factory defaults, then reboots the device. <em>This action cannot be undone.</em></li>
       </ul>
     </section>
 
@@ -573,11 +607,11 @@
   </main>
 
   <footer>
-    <p>&copy; 2025 InfoMatrix 3D. Smart desktop ticker.</p>
+    <p>&copy; 2026 InfoMatrix 3D. Smart desktop ticker.</p>
     <p>
       <a href="https://www.infomatrix3d.com/">Home</a> ·
-      <a href="https://www.infomatrix3d.com/setup.html">Setup Guide</a> ·
-      <a href="https://www.infomatrix3d.com/help.html">Dashboard Manual</a> ·
+      <a href="https://www.infomatrix3d.com/setup">Setup Guide</a> ·
+      <a href="https://www.infomatrix3d.com/help">Dashboard Manual</a> ·
       <a href="https://update.infomatrix3d.com/" target="_blank" rel="noopener noreferrer">Firmware Update</a>
     </p>
   </footer>
